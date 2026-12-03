@@ -45,6 +45,7 @@ jobs:
       CONTAINER_NAME: spring-chap06
     steps:
       - name: Check Docker engine
+        timeout-minutes: 2
         run: |
           $ErrorActionPreference = 'Stop'
           $dockerOs = docker info --format '{{.OSType}}'
