@@ -43,6 +43,7 @@ jobs:
         shell: powershell -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File {0}
     env:
       CONTAINER_NAME: spring-chap06
+      HOST_PORT: 8081
     steps:
       - name: Check Docker engine
         timeout-minutes: 2
@@ -75,7 +76,7 @@ jobs:
           }
 
           function Start-Container([string]$image) {
-            $id = docker run -d --name $env:CONTAINER_NAME --restart unless-stopped -p 8080:8080 $image
+            $id = docker run -d --name $env:CONTAINER_NAME --restart unless-stopped -p "$($env:HOST_PORT):8080" $image
             if ($LASTEXITCODE -ne 0) { throw "Could not start container from $image." }
             Write-Host "Started container $id"
           }
